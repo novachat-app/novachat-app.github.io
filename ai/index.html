@@ -156,7 +156,7 @@ header{height:60px;display:flex;align-items:center;gap:10px;padding:0 12px;borde
     <div class="chars" id="chars"></div>
     <div class="sec">گفتگوها</div>
     <div class="convs" id="convs"></div>
-    <div class="foot">سیمرغ AI · نسخه ۲.۰ · پاسخ‌ها ممکن است خطا داشته باشند</div>
+    <div class="foot">سیمرغ AI · نسخه ۲.۱ · پاسخ‌ها ممکن است خطا داشته باشند</div>
   </aside>
   <div class="scrim" id="scrim"></div>
   <main>
@@ -356,7 +356,7 @@ async function askAI(messages, onDelta, signal) {
   for (let attempt = 0; attempt < 5; attempt++) {
     let res;
     try {
-      res = await fetch(st.key ? "https://gen.pollinations.ai/v1/chat/completions" : ENDPOINT, { method: "POST", headers: st.key ? { "Content-Type": "application/json", Authorization: "Bearer " + st.key } : { "Content-Type": "application/json" }, body: JSON.stringify({ model: st.key ? (askAI.model || "openai/gpt-6.3-astra") : "openai", messages, stream: true, private: true, temperature: 0.6 }), signal });
+      res = await fetch(st.key ? "https://gen.pollinations.ai/v1/chat/completions" : ENDPOINT, { method: "POST", headers: st.key ? { "Content-Type": "application/json", Authorization: "Bearer " + st.key } : { "Content-Type": "application/json" }, body: JSON.stringify({ model: st.key ? (askAI.model || "openai/gpt-5.4-nano") : "openai", messages, stream: true, private: true, temperature: 0.6 }), signal });
     } catch (e) { if (signal?.aborted) throw e; await sleep(delay); delay *= 1.6; continue; }
     if (res.status === 429 || res.status >= 500) { setSub(`سرور شلوغه، تلاش دوباره (${attempt + 1})…`); if (attempt === 1) askPro("سرور رایگان شلوغه؛ با حالت حرفه‌ای بدون صف جواب می‌گیری"); await sleep(delay); delay *= 1.6; continue; }
     if (!res.ok) { if (st.key && askAI.model !== "openai") { askAI.model = res.status === 401 ? null : "openai"; if (res.status === 401) { st.key = ""; save(); toast("اتصال حالت حرفه‌ای منقضی شد؛ دوباره وصل شو"); } continue; } throw new Error("HTTP " + res.status); }
