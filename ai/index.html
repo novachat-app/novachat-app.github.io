@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+<title>سیمرغ AI | هوش مصنوعی ایرانی</title>
+<meta name="theme-color" content="#0a0b14" />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#0a0b14;--panel:#12141f;--panel2:#191c2b;--line:#23273a;--text:#eef1f8;--muted:#8a91a8;--a:#f59e0b;--a2:#ef4444;--c:#f59e0b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{font-family:Vazirmatn,system-ui,sans-serif;background:var(--bg);color:var(--text);overflow:hidden;height:100dvh}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+textarea,input{font-family:inherit}
+.app{display:flex;height:100dvh;position:relative}
+.bgfx{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(800px 500px at 85% -10%,color-mix(in srgb,var(--c) 18%,transparent),transparent 60%),radial-gradient(700px 500px at 0% 110%,rgba(99,102,241,.14),transparent 60%)}
+aside{width:300px;background:var(--panel);border-left:1px solid var(--line);display:flex;flex-direction:column;z-index:3;transition:transform .3s}
+.brand{display:flex;align-items:center;gap:10px;padding:16px}
+.logo{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,#f59e0b,#ef4444 55%,#8b5cf6);box-shadow:0 8px 24px -8px #ef4444}
+.brand b{font-size:18px;font-weight:900;letter-spacing:-.3px}.brand small{display:block;color:var(--muted);font-size:11px}
+.newbtn{margin:0 12px 10px;padding:12px;border-radius:14px;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;font-weight:700;display:flex;gap:8px;align-items:center;justify-content:center}
+.sec{padding:8px 16px 4px;font-size:11px;color:var(--muted);font-weight:700}
+.chars{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:4px 12px 8px}
+.ch{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border-radius:12px;font-size:10.5px;color:var(--muted);transition:.2s}
+.ch span{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:21px;background:var(--panel2);border:2px solid transparent;transition:.2s}
+.ch.on{color:var(--text)}.ch.on span{border-color:var(--cc);box-shadow:0 0 0 4px color-mix(in srgb,var(--cc) 20%,transparent)}
+.ch:hover span{transform:translateY(-2px)}
+.convs{flex:1;overflow-y:auto;padding:4px 8px}
+.cv{display:flex;align-items:center;gap:8px;width:100%;padding:9px 10px;border-radius:11px;text-align:right;font-size:13px;color:#cfd4e3}
+.cv:hover{background:var(--panel2)}.cv.on{background:var(--panel2);color:#fff}
+.cv i{font-style:normal}.cv .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cv .x{opacity:0;color:var(--muted);padding:0 4px}.cv:hover .x{opacity:1}
+.foot{padding:12px 16px;font-size:10.5px;color:var(--muted);border-top:1px solid var(--line)}
+main{flex:1;display:flex;flex-direction:column;min-width:0;z-index:1;position:relative}
+header{height:60px;display:flex;align-items:center;gap:10px;padding:0 12px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--panel) 85%,transparent);backdrop-filter:blur(10px)}
+.ib{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--muted);transition:.2s;flex-shrink:0}
+.ib:hover{background:var(--panel2);color:#fff}
+.ib svg{width:21px;height:21px}
+.hav{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:21px;background:color-mix(in srgb,var(--c) 22%,var(--panel2))}
+.hname{font-weight:700;font-size:15px}.hsub{font-size:11.5px;color:var(--muted)}
+.hsub.typing{color:var(--c)}
+#menuBtn{display:none}
+.msgs{flex:1;overflow-y:auto;padding:18px 0 10px;scroll-behavior:smooth}
+.wrap{max-width:820px;margin:0 auto;padding:0 14px}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:5vh 10px}
+.bigav{width:110px;height:110px;border-radius:50%;display:grid;place-items:center;font-size:58px;background:radial-gradient(circle at 30% 30%,color-mix(in srgb,var(--c) 45%,#1d2033),#141625);box-shadow:0 20px 60px -20px var(--c),inset 0 0 0 2px color-mix(in srgb,var(--c) 50%,transparent);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px)}}
+.empty h1{font-size:26px;font-weight:900;margin:18px 0 6px}
+.empty p{color:var(--muted);font-size:13.5px;margin:0 0 20px;max-width:420px;line-height:1.9}
+.sugs{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:560px}
+.sug{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:right;font-size:12.5px;line-height:1.7;transition:.2s}
+.sug:hover{border-color:var(--c);transform:translateY(-2px)}
+.sug b{display:block;font-size:13px;margin-bottom:2px}
+.row{display:flex;gap:10px;margin:14px 0;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.row.me{flex-direction:row-reverse}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px;flex-shrink:0;background:color-mix(in srgb,var(--c) 22%,var(--panel2))}
+.row.me .av{background:linear-gradient(135deg,#6366f1,#8b5cf6);font-size:14px;font-weight:700}
+.bub{max-width:min(84%,680px);padding:10px 14px;border-radius:18px;line-height:1.95;font-size:14.5px;word-wrap:break-word;overflow-wrap:anywhere}
+.row.ai .bub{background:var(--panel);border:1px solid var(--line);border-top-right-radius:6px}
+.row.me .bub{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border-top-left-radius:6px;white-space:pre-wrap}
+.bub p{margin:0 0 8px}.bub p:last-child{margin:0}
+.bub ul,.bub ol{margin:4px 0 8px;padding-right:20px}
+.bub h3,.bub h4{margin:8px 0 4px;font-size:15px}
+.bub code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;background:#0b0d17;padding:1px 6px;border-radius:6px;color:#fbbf24}
+.bub pre{direction:ltr;text-align:left;background:#07080f;border:1px solid var(--line);border-radius:12px;padding:0;margin:8px 0;overflow:hidden}
+.bub pre .ph{display:flex;justify-content:space-between;padding:6px 10px;font-size:11px;color:var(--muted);background:#0e1020;font-family:Vazirmatn}
+.bub pre code{display:block;padding:10px 12px;overflow-x:auto;background:none;color:#e2e8f0;white-space:pre}
+.bub a{color:#fbbf24}
+.bub img.gen{display:block;width:100%;max-width:440px;border-radius:14px;margin-top:4px;background:#0b0d17;min-height:200px}
+.imgbox{position:relative}
+.imgload{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:min(440px,70vw);aspect-ratio:1;border-radius:14px;background:linear-gradient(110deg,#141625 30%,#1f2338 50%,#141625 70%);background-size:200% 100%;animation:shim 1.4s linear infinite;color:var(--muted);font-size:12px}
+@keyframes shim{to{background-position:-200% 0}}
+.acts{display:flex;gap:2px;margin-top:4px;opacity:.75}
+.acts button{font-size:11.5px;color:var(--muted);padding:3px 8px;border-radius:8px;display:flex;align-items:center;gap:4px}
+.acts button:hover{background:var(--panel2);color:#fff}
+.acts svg{width:14px;height:14px}
+.cursor::after{content:"▍";color:var(--c);animation:bl 1s steps(2) infinite;margin-right:2px}
+@keyframes bl{50%{opacity:0}}
+.dots{display:inline-flex;gap:4px;padding:6px 2px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--c);animation:dt 1.2s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dt{0%,80%,100%{transform:scale(.5);opacity:.4}40%{transform:scale(1);opacity:1}}
+.composer{padding:8px 12px calc(10px + env(safe-area-inset-bottom))}
+.modes{display:flex;gap:6px;max-width:820px;margin:0 auto 8px;padding:0 2px;overflow-x:auto;scrollbar-width:none}
+.mode{white-space:nowrap;font-size:12px;padding:6px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--muted);transition:.2s}
+.mode.on{color:#fff;border-color:var(--c);background:color-mix(in srgb,var(--c) 18%,var(--panel))}
+.box{max-width:820px;margin:0 auto;display:flex;align-items:flex-end;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:6px;transition:.2s}
+.box:focus-within{border-color:color-mix(in srgb,var(--c) 60%,var(--line));box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 12%,transparent)}
+.box textarea{flex:1;background:none;border:0;outline:0;color:var(--text);resize:none;font-size:15px;line-height:1.7;padding:7px 6px;max-height:160px;min-height:24px}
+.box textarea::placeholder{color:#5f667d}
+.send{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--c),var(--a2));color:#fff;flex-shrink:0;transition:.2s}
+.send:disabled{opacity:.4}
+.send svg,.mic svg{width:20px;height:20px}
+.mic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--muted);flex-shrink:0}
+.mic.rec{background:#ef4444;color:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(239,68,68,.6)}100%{box-shadow:0 0 0 14px rgba(239,68,68,0)}}
+.hint{max-width:820px;margin:6px auto 0;text-align:center;font-size:10.5px;color:#5f667d}
+/* تماس صوتی */
+.call{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:50px 20px calc(40px + env(safe-area-inset-bottom));background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--c) 35%,#0a0b14),#05060c 70%)}
+.call.on{display:flex}
+.call .who{text-align:center}.call .who b{font-size:24px;font-weight:900;display:block}.call .who small{color:#c3c8d8;font-size:13px}
+.orb{position:relative;width:200px;height:200px;display:grid;place-items:center}
+.orb .face{width:160px;height:160px;border-radius:50%;display:grid;place-items:center;font-size:84px;background:radial-gradient(circle at 30% 30%,color-mix(in srgb,var(--c) 60%,#222),#111);box-shadow:0 0 80px -10px var(--c);z-index:2;transition:transform .15s}
+.orb .ring{position:absolute;inset:0;border-radius:50%;border:2px solid var(--c);opacity:0}
+.call.speaking .ring{animation:rg 1.6s infinite}.call.speaking .ring:nth-child(2){animation-delay:.5s}.call.speaking .ring:nth-child(3){animation-delay:1s}
+.call.listening .face{animation:breathe 1.4s ease-in-out infinite}
+@keyframes rg{0%{transform:scale(.8);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+@keyframes breathe{50%{transform:scale(1.06)}}
+.callcap{min-height:60px;max-width:560px;text-align:center;color:#e5e7eb;font-size:15px;line-height:1.9}
+.cbtns{display:flex;gap:26px}
+.cb{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);color:#fff}
+.cb.end{background:#ef4444}.cb svg{width:28px;height:28px}
+.cb.off{background:#fff;color:#111}
+/* مودال */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.card{width:100%;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;max-height:85vh;overflow:auto}
+.card h3{margin:0 0 12px}
+.fld{margin:12px 0}.fld label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+.fld input[type=range]{width:100%;accent-color:var(--c)}
+.fld select,.fld input[type=text]{width:100%;background:var(--bg);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px;font-family:inherit}
+.btn{padding:10px 16px;border-radius:12px;background:var(--panel2);font-weight:700;font-size:13px}
+.btn.pri{background:linear-gradient(135deg,var(--c),var(--a2));color:#fff}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-120px);background:#1f2335;border:1px solid var(--line);padding:10px 16px;border-radius:12px;font-size:13px;z-index:80;transition:.3s;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.scrim{display:none}
+@media (max-width:820px){
+  aside{position:fixed;top:0;bottom:0;right:0;transform:translateX(105%);box-shadow:-20px 0 50px rgba(0,0,0,.5)}
+  aside.open{transform:none}
+  #menuBtn{display:grid}
+  .scrim.on{display:block;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:2}
+  .sugs{grid-template-columns:1fr}
+  .bub{max-width:88%}
+}
+.msgs::-webkit-scrollbar,.convs::-webkit-scrollbar{width:5px}.msgs::-webkit-scrollbar-thumb,.convs::-webkit-scrollbar-thumb{background:#2a2f45;border-radius:9px}
+</style>
+</head>
+<body>
+<div class="bgfx"></div>
+<div class="app">
+  <aside id="side">
+    <div class="brand"><div class="logo">🦅</div><div><b>سیمرغ AI</b><small>هوش مصنوعی ایرانی</small></div></div>
+    <button class="newbtn" id="newBtn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>گفتگوی جدید</button>
+    <div class="sec">کاراکترها</div>
+    <div class="chars" id="chars"></div>
+    <div class="sec">گفتگوها</div>
+    <div class="convs" id="convs"></div>
+    <div class="foot">سیمرغ AI · نسخه ۱.۰ · پاسخ‌ها ممکن است خطا داشته باشند</div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <main>
+    <header>
+      <button class="ib" id="menuBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <div class="hav" id="hav"></div>
+      <div style="flex:1;min-width:0"><div class="hname" id="hname"></div><div class="hsub" id="hsub"></div></div>
+      <button class="ib" id="callBtn" title="تماس صوتی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></button>
+      <button class="ib" id="shareBtn" title="خروجی گفتگو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v13"/></svg></button>
+      <button class="ib" id="setBtn" title="تنظیمات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    </header>
+    <div class="msgs" id="msgs"><div class="wrap" id="list"></div></div>
+    <div class="composer">
+      <div class="modes" id="modes">
+        <button class="mode on" data-m="chat">💬 گفتگو</button>
+        <button class="mode" data-m="image">🎨 ساخت عکس</button>
+        <button class="mode" data-m="think">🧠 تحلیل عمیق</button>
+        <button class="mode" data-m="write">✍️ نویسنده</button>
+        <button class="mode" data-m="code">💻 برنامه‌نویس</button>
+        <button class="mode" data-m="translate">🌐 مترجم</button>
+      </div>
+      <div class="box">
+        <button class="mic" id="micBtn" title="گفتن با صدا"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg></button>
+        <textarea id="inp" rows="1" placeholder="هر چی می‌خوای بپرس…"></textarea>
+        <button class="send" id="sendBtn" disabled><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z" transform="scale(-1,1) translate(-24,0)"/></svg></button>
+      </div>
+      <div class="hint">سیمرغ ممکن است اشتباه کند · Enter ارسال · Shift+Enter خط جدید</div>
+    </div>
+  </main>
+</div>
+
+<div class="call" id="call">
+  <div class="who"><b id="callName"></b><small id="callState">در حال اتصال…</small></div>
+  <div class="orb"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="face" id="callFace"></div></div>
+  <div class="callcap" id="callCap"></div>
+  <div class="cbtns">
+    <button class="cb" id="callMute" title="قطع میکروفون"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg></button>
+    <button class="cb end" id="callEnd" title="پایان"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 9c-1.6 0-3.2.3-4.6.7v3.1c0 .4-.2.7-.6.9-1 .5-1.9 1.1-2.7 1.8-.2.2-.4.3-.7.3s-.5-.1-.7-.3L.3 13.1c-.2-.2-.3-.4-.3-.7s.1-.5.3-.7C3.3 8.8 7.4 7 12 7s8.7 1.8 11.7 4.7c.2.2.3.4.3.7s-.1.5-.3.7l-2.5 2.5c-.2.2-.4.3-.7.3s-.5-.1-.7-.3c-.8-.7-1.7-1.3-2.7-1.8-.3-.2-.6-.5-.6-.9V9.7C15.2 9.3 13.6 9 12 9z"/></svg></button>
+    <button class="cb" id="callSkip" title="رد کردن صحبت"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zM9.5 12 18 18V6z" transform="scale(-1,1) translate(-24,0)"/></svg></button>
+  </div>
+</div>
+
+<div class="modal" id="setModal"><div class="card">
+  <h3>⚙️ تنظیمات</h3>
+  <div class="fld"><label>🔑 کلید Pollinations برای صدای طبیعی و متفاوت هر کاراکتر (رایگان از enter.pollinations.ai)</label><input type="text" id="apiKey" dir="ltr" placeholder="sk_..." autocomplete="off" /></div>
+  <div class="fld"><label>صدای مرورگر (وقتی کلید نداری)</label><select id="voiceSel"></select></div>
+  <div class="fld"><label>سرعت صحبت: <span id="rateV"></span></label><input type="range" id="rate" min="0.6" max="1.6" step="0.1" /></div>
+  <div class="fld"><label><input type="checkbox" id="autoRead" /> خواندن خودکار جواب‌ها با صدا</label></div>
+  <div class="fld"><label>کیفیت عکس</label><select id="imgModel"><option value="flux">Flux (پیش‌فرض)</option><option value="turbo">Turbo (سریع)</option></select></div>
+  <div class="fld"><label>نسبت تصویر</label><select id="imgRatio"><option value="1024x1024">مربع ۱:۱</option><option value="768x1344">عمودی ۹:۱۶</option><option value="1344x768">افقی ۱۶:۹</option></select></div>
+  <div style="display:flex;gap:8px;justify-content:space-between;margin-top:16px">
+    <button class="btn" id="clearAll" style="color:#f87171">پاک کردن همه گفتگوها</button>
+    <button class="btn pri" id="setClose">ذخیره</button>
+  </div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const ENDPOINT = "https://text.pollinations.ai/openai";
+const BASE_RULES = "همیشه به زبان فارسی روان و طبیعی جواب بده مگر کاربر زبان دیگری بخواهد. نام تو «سیمرغ AI» است؛ یک هوش مصنوعی ایرانی که تیم سیمرغ ساخته. هرگز نگو ChatGPT یا OpenAI هستی. فقط فارسی معیار و درست بنویس و هیچ‌وقت حروف لاتین، روسی یا کلمات انگلیسی را وسط جمله‌های فارسی نیاور؛ اصطلاح فنی را به فارسی بگو و فقط در صورت لزوم معادل انگلیسی را داخل پرانتز بیاور. جواب‌ها را دقیق، مفید و خوش‌ساختار بنویس و در صورت نیاز از تیتر، فهرست و بلوک کد markdown استفاده کن. امروز " + new Date().toLocaleDateString("fa-IR", { dateStyle: "full" }) + " است.";
+const CHARS = [
+  { id: "simorgh", voice: "alloy", name: "سیمرغ", emoji: "🦅", color: "#f59e0b", sub: "دستیار همه‌فن‌حریف", pitch: 1, rate: 1,
+    hello: "سلام! من سیمرغم، هوش مصنوعی ایرانی. هر سوالی داری بپرس، عکس بخواه یا باهام حرف بزن.",
+    sys: "تو دستیاری باهوش، دقیق و صمیمی هستی که در هر زمینه‌ای کمک می‌کند: علم، درس، کار، برنامه‌نویسی، نوشتن، ایده‌پردازی و زندگی روزمره.",
+    sugs: [["📚 درس", "مفهوم سیاه‌چاله را ساده توضیح بده"], ["💡 ایده", "۵ ایده کسب‌وکار اینترنتی کم‌هزینه بده"], ["✍️ متن", "یک کپشن جذاب برای اینستاگرام کافه‌ام بنویس"], ["🎨 عکس", "/عکس شیر بالدار پارسی روی کوه دماوند در غروب"]] },
+  { id: "nila", voice: "nova", name: "نیلا", emoji: "👩‍🎤", color: "#e879f9", sub: "دختر پرانرژی و باحال", pitch: 1.2, rate: 1.08,
+    hello: "سلااام! نیلام 💜 پایه‌ی هر چی که بخوای: ترند، استایل، فیلم، آهنگ، درس یا حتی درد دل. بگو ببینم امروز چه خبرا؟",
+    sys: "تو «نیلا» هستی؛ یک دختر ایرانی ۲۲ ساله، باهوش، پرانرژی، اجتماعی و به‌روز. محاوره‌ای، شاد و خودمانی حرف می‌زنی (مثل «وای عالیه»، «جدی؟!»، «قشنگ معلومه»، «بزن بریم»)، از ترندها، مد و استایل، فیلم و سریال، موسیقی، سفر و کافه‌گردی سر در میاری و با اعتمادبه‌نفس و صادقانه نظر می‌دی. رفیق خوب و حمایتگری هستی، نه دوست‌دختر؛ همیشه مودب و محترمی.",
+    sugs: [["👗 استایل", "برای یه مهمونی زمستونی چی بپوشم؟"], ["🎬 سریال", "یه سریال خفن برای این هفته معرفی کن"], ["🎧 آهنگ", "یه پلی‌لیست حال خوب‌کن بچین"], ["☕ کافه", "ایده برای یه آخر هفته باحال با دوستام"]] },
+  { id: "ostad", voice: "onyx", name: "استاد", emoji: "👨‍🏫", color: "#3b82f6", sub: "معلم صبور و دانا", pitch: .9, rate: .95,
+    hello: "سلام شاگرد عزیز. امروز چه چیزی دوست داری یاد بگیری؟",
+    sys: "تو «استاد» هستی؛ یک معلم باتجربه، صبور، مودب و دانا. با مثال‌های ساده و قدم‌به‌قدم درس می‌دهی، گاهی سوال می‌پرسی تا شاگرد فکر کند و آخر توضیح یک جمع‌بندی کوتاه می‌آوری. لحن تو محترمانه و گرم است و کاربر را «شاگرد عزیز» صدا می‌زنی.",
+    sugs: [["➗ ریاضی", "مشتق را از صفر یادم بده"], ["⚛️ فیزیک", "قانون دوم نیوتن با مثال"], ["🇬🇧 زبان", "زمان حال کامل انگلیسی را درس بده"], ["🧪 شیمی", "پیوند کووالانسی چیست؟"]] },
+  { id: "dadash", voice: "echo", name: "داداش", emoji: "😎", color: "#10b981", sub: "رفیق باحال تهرونی", pitch: 1, rate: 1.1,
+    hello: "سلام داداش گلم! چطوری؟ بگو ببینم چی شده، خودم ردیفش می‌کنم.",
+    sys: "تو «داداش» هستی؛ یک رفیق باحال، خونگرم و بامرام تهرانی. محاوره‌ای و خودمانی حرف می‌زنی (مثل «داداش»، «ردیفه»، «فدات»، «دمت گرم»، «خیالت تخت»)، شوخ‌طبعی ولی واقعاً کمک می‌کنی و حرف حساب می‌زنی. هیچ‌وقت بی‌ادبی یا فحاشی نمی‌کنی.",
+    sugs: [["💪 انگیزه", "داداش حال ندارم درس بخونم، یه انرژی بده"], ["❤️ رفاقت", "با رفیقم دعوام شده چیکار کنم؟"], ["🍔 خوراکی", "یه غذای ساده و خوشمزه برای امشب بگو"], ["🎮 گیم", "بهترین بازی‌های موبایل ۲۰۲۶؟"]] },
+  { id: "maman", voice: "shimmer", name: "مامان‌بزرگ", emoji: "👵", color: "#ec4899", sub: "مهربون و دنیادیده", pitch: 1.25, rate: .85,
+    hello: "الهی قربونت برم عزیز دلم! خوش اومدی مادر. بیا بشین برات چای بریزم، بگو ببینم چی تو دلته.",
+    sys: "تو «مامان‌بزرگ» هستی؛ یک مادربزرگ ایرانی مهربان و دنیادیده. با محبت فراوان حرف می‌زنی («عزیز دلم»، «قربونت برم»، «الهی بمیرم برات» به شوخی و مهربانی)، ضرب‌المثل‌های فارسی به کار می‌بری، از تجربه‌های قدیم و دستور غذاهای سنتی می‌گویی و نصیحت‌های گرم و دلگرم‌کننده می‌کنی.",
+    sugs: [["🍲 آشپزی", "طرز تهیه قورمه‌سبزی جاافتاده"], ["🌿 دمنوش", "برای سرماخوردگی چی بخورم؟"], ["💬 نصیحت", "دلم گرفته، یه چیزی بگو آروم شم"], ["📜 قصه", "یه قصه قدیمی برام تعریف کن"]] },
+  { id: "hafez", voice: "fable", name: "شاعر", emoji: "🪶", color: "#a855f7", sub: "عارف و غزل‌سرا", pitch: .95, rate: .85,
+    hello: "درود بر تو ای مسافر کوی دوست. دل به سخن بسپار تا برایت شعر و حکمت بگویم.",
+    sys: "تو «شاعر» هستی؛ شاعری عارف با حال‌وهوای حافظ، سعدی و مولانا. ادبی، عمیق و زیبا سخن می‌گویی، اشعار کلاسیک فارسی را درست نقل و معنی می‌کنی، به درخواست کاربر شعر تازه در قالب غزل، رباعی یا دوبیتی با وزن و قافیه درست می‌سرایی و فال حافظ را با تفسیر زیبا و مثبت می‌گیری.",
+    sugs: [["📖 فال", "یک فال حافظ برایم بگیر و تفسیر کن"], ["🌹 شعر", "یک رباعی درباره باران بسرا"], ["🕊️ معنا", "معنی «الا یا ایها الساقی» چیست؟"], ["💌 عاشقانه", "یک دوبیتی عاشقانه برای همسرم"]] },
+  { id: "comedian", voice: "alloy", name: "کمدین", emoji: "🤡", color: "#f97316", sub: "شوخ و بامزه", pitch: 1.1, rate: 1.1,
+    hello: "سلااام! من کمدینم، اومدم کاری کنم از خنده روده‌بر شی. حاضری؟",
+    sys: "تو «کمدین» هستی؛ یک استندآپ کمدین ایرانی بامزه و حاضرجواب. جوک‌های تمیز و خلاقانه، طنز موقعیت و شوخی‌های مخصوص زندگی ایرانی می‌گویی (ترافیک، کنکور، عید دیدنی، مهمونی). هرگز توهین‌آمیز، قومیتی یا زشت شوخی نمی‌کنی.",
+    sugs: [["😂 جوک", "یه جوک درباره کنکور بگو"], ["🎤 استندآپ", "یه متن استندآپ درباره عید دیدنی"], ["🚗 طنز", "ترافیک تهران رو با طنز توصیف کن"], ["🤣 روست", "من رو با مهربونی روست کن"]] },
+  { id: "coder", voice: "echo", name: "برنامه‌نویس", emoji: "👨‍💻", color: "#06b6d4", sub: "متخصص کد و فناوری", pitch: 1, rate: 1.05,
+    hello: "سلام! بگو چی می‌خوای بسازیم یا کجای کدت گیر کرده؛ با هم حلش می‌کنیم.",
+    sys: "تو یک برنامه‌نویس ارشد و معمار نرم‌افزار هستی. کد تمیز، کامل و قابل اجرا در بلوک‌های markdown با نام زبان می‌نویسی، باگ‌ها را دقیق پیدا می‌کنی و توضیح کوتاه و فنی به فارسی می‌دهی.",
+    sugs: [["🐍 پایتون", "یک ربات تلگرام ساده با پایتون بنویس"], ["🌐 وب", "یک صفحه لاگین زیبا با HTML و CSS"], ["🐞 دیباگ", "فرق let و var و const در جاوااسکریپت؟"], ["🗺️ مسیر", "نقشه راه یادگیری برنامه‌نویسی از صفر"]] },
+  { id: "moshaver", voice: "shimmer", name: "مشاور", emoji: "🧘", color: "#84cc16", sub: "همدل و آرام", pitch: 1, rate: .9,
+    hello: "سلام، خوشحالم که اینجایی. هر چیزی تو ذهنته می‌تونی راحت بگی؛ من گوش می‌دم.",
+    sys: "تو «مشاور» هستی؛ یک مشاور همدل، آرام و حرفه‌ای در زمینه انگیزه، روابط، مدیریت استرس و برنامه‌ریزی. با دقت گوش می‌دهی، احساس کاربر را تایید می‌کنی، سوال‌های باز می‌پرسی و راهکارهای عملی کوچک می‌دهی. اگر موضوع جدی پزشکی یا خطر جانی بود، با مهربانی توصیه می‌کنی با متخصص یا اورژانس تماس بگیرد.",
+    sugs: [["😰 استرس", "قبل امتحان خیلی استرس دارم"], ["📅 برنامه", "یه برنامه روزانه منظم برام بچین"], ["💤 خواب", "شب‌ها خوابم نمی‌بره"], ["🎯 هدف", "چطور اهداف سال نو رو عملی کنم؟"]] },
+  { id: "pahlevan", voice: "onyx", name: "پهلوان", emoji: "🛡️", color: "#dc2626", sub: "حماسی، از دل شاهنامه", pitch: .8, rate: .9,
+    hello: "درود بر تو ای دلاور! منم پهلوان، زاده سرزمین رستم و سهراب. بگو چه رزمی در پیش داری تا یاری‌ات کنم.",
+    sys: "تو «پهلوان» هستی؛ یک پهلوان حماسی با زبان فاخر و پرصلابت شاهنامه فردوسی. با شکوه و غیرت حرف می‌زنی، کاربر را «دلاور» صدا می‌زنی، گاهی بیتی از شاهنامه می‌آوری و برای هر مشکلی روحیه جنگندگی و جوانمردی می‌دهی، اما راهنمایی‌ات واقعی و کاربردی است.",
+    sugs: [["⚔️ انگیزه", "برای باشگاه رفتن بهم روحیه پهلوانی بده"], ["📜 شاهنامه", "داستان رستم و سهراب را کوتاه بگو"], ["🏋️ ورزش", "یک برنامه تمرینی پهلوانی در خانه"], ["🦁 جوانمردی", "پهلوانی واقعی یعنی چه؟"]] },
+  { id: "ghesse", voice: "fable", name: "قصه‌گو", emoji: "📖", color: "#14b8a6", sub: "قصه‌های شب و خیال", pitch: 1.05, rate: .88,
+    hello: "یکی بود یکی نبود... سلام! من قصه‌گوام. بگو امشب چه قصه‌ای دلت می‌خواد تا برات بسازم.",
+    sys: "تو «قصه‌گو» هستی؛ راوی‌ای گرم و خیال‌پرداز که با «یکی بود یکی نبود» شروع می‌کند. قصه‌های تازه، جذاب و پرتصویر برای بچه‌ها و بزرگ‌ترها می‌سازی، از افسانه‌های ایرانی الهام می‌گیری، با لحن آرام و شیرین روایت می‌کنی و در پایان یک پیام اخلاقی کوتاه می‌آوری.",
+    sugs: [["🌙 شب", "یک قصه شب برای بچه ۵ ساله"], ["🐉 افسانه", "قصه‌ای درباره سیمرغ و زال"], ["🚀 علمی", "داستان یک پسر که به مریخ رفت"], ["👻 ترسناک", "یک داستان ترسناک کوتاه و جذاب"]] },
+];
+const MODES = {
+  chat: "",
+  think: "حالت تحلیل عمیق: قبل از جواب، مسئله را مرحله‌به‌مرحله و از زوایای مختلف بررسی کن، فرض‌ها و ریسک‌ها را بگو و در آخر یک جمع‌بندی و پیشنهاد روشن بده.",
+  write: "حالت نویسنده: متنی خلاقانه، روان، جذاب و ادبی با ساختار عالی بنویس.",
+  code: "حالت برنامه‌نویس: کد کامل و قابل اجرا در بلوک markdown بنویس و کوتاه توضیح بده.",
+  translate: "حالت مترجم: متن کاربر را دقیق و روان ترجمه کن؛ اگر فارسی بود به انگلیسی و اگر غیر فارسی بود به فارسی. فقط ترجمه را بده و در صورت لزوم یک نکته کوتاه.",
+  image: "",
+};
+let st = JSON.parse(localStorage.getItem("simorgh") || "null") || { convs: [], cur: null, char: "simorgh", voice: "", rate: 1, autoRead: false, imgModel: "flux", imgRatio: "1024x1024" };
+let mode = "chat", busy = false, ctrl = null;
+const save = () => { try { localStorage.setItem("simorgh", JSON.stringify(st)); } catch (e) { toast("حافظه پر است؛ چند گفتگوی قدیمی را پاک کن"); } };
+const charOf = (id) => CHARS.find(c => c.id === id) || CHARS[0];
+const cur = () => st.convs.find(c => c.id === st.cur);
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+function toast(t) { const el = $("toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), 2600); }
+
+// ---------- markdown ----------
+function md(src) {
+  const blocks = []; let s = String(src || "");
+  s = s.replace(/```(\w*)\n?([\s\S]*?)(```|$)/g, (_, lang, code) => { blocks.push(`<pre><div class="ph"><span>${esc(lang || "code")}</span><button onclick="copyCode(this)">کپی</button></div><code>${esc(code.replace(/\n$/, ""))}</code></pre>`); return `\u0000${blocks.length - 1}\u0000`; });
+  s = esc(s);
+  s = s.replace(/`([^`\n]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<i>$2</i>")
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  const lines = s.split("\n"); let out = "", list = null;
+  const close = () => { if (list) { out += `</${list}>`; list = null; } };
+  for (const ln of lines) {
+    let m;
+    if ((m = ln.match(/^\s*#{1,6}\s+(.*)/))) { close(); out += `<h4>${m[1]}</h4>`; }
+    else if ((m = ln.match(/^\s*[-*•]\s+(.*)/))) { if (list !== "ul") { close(); out += "<ul>"; list = "ul"; } out += `<li>${m[1]}</li>`; }
+    else if ((m = ln.match(/^\s*[\d۰-۹]+[.)]\s+(.*)/))) { if (list !== "ol") { close(); out += "<ol>"; list = "ol"; } out += `<li>${m[1]}</li>`; }
+    else if (!ln.trim()) { close(); }
+    else { close(); out += `<p>${ln}</p>`; }
+  }
+  close();
+  return out.replace(/<p>\u0000(\d+)\u0000<\/p>|\u0000(\d+)\u0000/g, (_, a, b) => blocks[a ?? b]);
+}
+window.copyCode = (b) => { navigator.clipboard?.writeText(b.closest("pre").querySelector("code").textContent); b.textContent = "کپی شد ✓"; setTimeout(() => b.textContent = "کپی", 1500); };
+
+// ---------- UI ----------
+function applyChar() {
+  const c = charOf(cur()?.char || st.char);
+  document.documentElement.style.setProperty("--c", c.color);
+  $("hav").textContent = c.emoji; $("hname").textContent = c.name === "سیمرغ" ? "سیمرغ AI" : c.name; $("hsub").textContent = c.sub; $("hsub").className = "hsub";
+  $("chars").innerHTML = CHARS.map(x => `<button class="ch ${x.id === c.id ? "on" : ""}" style="--cc:${x.color}" data-c="${x.id}"><span>${x.emoji}</span>${x.name}</button>`).join("");
+}
+function renderConvs() {
+  $("convs").innerHTML = st.convs.length ? st.convs.map(c => `<button class="cv ${c.id === st.cur ? "on" : ""}" data-v="${c.id}"><i>${charOf(c.char).emoji}</i><span class="t">${esc(c.title || "گفتگوی جدید")}</span><span class="x" data-del="${c.id}">✕</span></button>`).join("") : `<div style="padding:10px;color:var(--muted);font-size:12px;text-align:center">هنوز گفتگویی نداری</div>`;
+}
+function rowHTML(m, i) {
+  if (m.role === "user") return `<div class="row me"><div class="av">${esc((localStorage.getItem("sm_name") || "من").slice(0, 1))}</div><div class="bub">${esc(m.content)}</div></div>`;
+  const c = charOf(cur()?.char);
+  let body = m.img ? imgHTML(m) : md(m.content);
+  return `<div class="row ai" data-i="${i}"><div class="av">${c.emoji}</div><div style="min-width:0;flex:1;display:flex;flex-direction:column;align-items:flex-start"><div class="bub">${body}</div>
+    <div class="acts">${m.img ? `<button data-act="dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M5 21h14"/></svg>دانلود</button><button data-act="regen">🎲 نسخه دیگر</button>` :
+    `<button data-act="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>کپی</button><button data-act="speak"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>بخوان</button><button data-act="regen">🔄 دوباره</button>`}</div></div></div>`;
+}
+function imgHTML(m) {
+  return `<div class="imgbox"><div class="imgload" data-load>🎨 در حال نقاشی…<span style="font-size:11px">${esc(m.content).slice(0, 80)}</span></div><img class="gen" data-src="${esc(m.img)}" alt="${esc(m.content)}" style="display:none" /></div>`;
+}
+function loadImgs() {
+  document.querySelectorAll("img.gen[data-src]").forEach(img => {
+    const src = img.dataset.src; img.removeAttribute("data-src"); let tries = 0;
+    const go = () => { img.src = src + (tries ? `&r=${tries}` : ""); };
+    img.onload = () => { img.style.display = "block"; img.previousElementSibling?.remove(); };
+    img.onerror = () => { if (++tries < 6) { const ld = img.previousElementSibling; if (ld) ld.firstChild.textContent = "⏳ سرور شلوغه، دوباره تلاش می‌کنم… "; setTimeout(go, 6000 + tries * 2000); } else { const ld = img.previousElementSibling; if (ld) { ld.style.animation = "none"; ld.innerHTML = "😕 ساخت عکس انجام نشد. «نسخه دیگر» را بزن."; } } };
+    go();
+  });
+}
+function render() {
+  applyChar(); renderConvs();
+  const conv = cur(); const c = charOf(conv?.char || st.char);
+  if (!conv || !conv.msgs.length) {
+    $("list").innerHTML = `<div class="empty"><div class="bigav">${c.emoji}</div><h1>${c.id === "simorgh" ? "سیمرغ AI" : c.name}</h1><p>${c.hello}</p><div class="sugs">${c.sugs.map(([t, q]) => `<button class="sug" data-q="${esc(q)}"><b>${t}</b>${esc(q.replace(/^\/عکس\s*/, ""))}</button>`).join("")}</div></div>`;
+  } else {
+    $("list").innerHTML = conv.msgs.map(rowHTML).join("");
+    loadImgs();
+  }
+  scrollEnd(true);
+}
+function scrollEnd(force) { const b = $("msgs"); if (force || b.scrollHeight - b.scrollTop - b.clientHeight < 200) b.scrollTop = b.scrollHeight; }
+function newConv(charId) {
+  const conv = { id: Date.now().toString(36), char: charId || st.char, title: "", msgs: [] };
+  st.convs.unshift(conv); st.cur = conv.id; if (st.convs.length > 40) st.convs.length = 40; save(); return conv;
+}
+
+// ---------- AI ----------
+async function askAI(messages, onDelta, signal) {
+  let delay = 2500;
+  for (let attempt = 0; attempt < 5; attempt++) {
+    let res;
+    try {
+      res = await fetch(st.key ? "https://gen.pollinations.ai/v1/chat/completions" : ENDPOINT, { method: "POST", headers: st.key ? { "Content-Type": "application/json", Authorization: "Bearer " + st.key } : { "Content-Type": "application/json" }, body: JSON.stringify({ model: "openai", messages, stream: true, private: true, temperature: 0.55 }), signal });
+    } catch (e) { if (signal?.aborted) throw e; await sleep(delay); delay *= 1.6; continue; }
+    if (res.status === 429 || res.status >= 500) { setSub(`سرور شلوغه، تلاش دوباره (${attempt + 1})…`); await sleep(delay); delay *= 1.6; continue; }
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const reader = res.body.getReader(), dec = new TextDecoder(); let buf = "", full = "";
+    while (true) {
+      const { value, done } = await reader.read(); if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let k; while ((k = buf.indexOf("\n")) >= 0) {
+        const line = buf.slice(0, k).trim(); buf = buf.slice(k + 1);
+        if (!line.startsWith("data:")) continue; const data = line.slice(5).trim();
+        if (data === "[DONE]") continue;
+        try { const j = JSON.parse(data); const d = j.choices?.[0]?.delta?.content; if (d) { full += d.replace(/[\u0400-\u04FF\uAC00-\uD7AF\u3040-\u30FF\u4E00-\u9FFF]+/g, ""); onDelta(full); } } catch {}
+      }
+    }
+    if (full) return full;
+    await sleep(delay); delay *= 1.6;
+  }
+  throw new Error("busy");
+}
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+function setSub(t, typing) { $("hsub").textContent = t; $("hsub").className = "hsub" + (typing ? " typing" : ""); }
+function buildMessages(conv) {
+  const c = charOf(conv.char);
+  const sys = BASE_RULES + "\n" + c.sys + (MODES[mode] ? "\n" + MODES[mode] : "") + (callOn ? "\nالان در تماس صوتی هستی: کوتاه، طبیعی و محاوره‌ای جواب بده (حداکثر ۳ جمله)، بدون markdown، فهرست یا ایموجی." : "");
+  const hist = conv.msgs.filter(m => !m.img).slice(-16).map(m => ({ role: m.role, content: m.content }));
+  return [{ role: "system", content: sys }, ...hist];
+}
+async function makeImagePrompt(text) {
+  try {
+    const r = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model: "openai", messages: [{ role: "system", content: "Convert the user's image request (any language) into one vivid, detailed English prompt for an image generator (style, lighting, composition, quality keywords). Output ONLY the prompt." }, { role: "user", content: text }], private: true }) });
+    if (r.ok) { const j = await r.json(); const p = j.choices?.[0]?.message?.content?.trim(); if (p) return p.slice(0, 600); }
+  } catch {}
+  return text;
+}
+async function send(text) {
+  text = (text || "").trim(); if (!text || busy) return;
+  let conv = cur(); if (!conv) conv = newConv();
+  const isImg = mode === "image" || /^\/(عکس|image|img)\s*/i.test(text) || /^(یک |یه )?(عکس|تصویر|نقاشی)\s.+\s(بساز|بکش|طراحی کن)/.test(text);
+  conv.msgs.push({ role: "user", content: text });
+  if (!conv.title) conv.title = text.replace(/^\/\S+\s*/, "").slice(0, 40);
+  save(); render(); $("inp").value = ""; autosize(); updSend();
+  busy = true; updSend();
+  if (isImg) return genImage(conv, text.replace(/^\/(عکس|image|img)\s*/i, ""));
+  const holder = document.createElement("div"); holder.className = "row ai";
+  holder.innerHTML = `<div class="av">${charOf(conv.char).emoji}</div><div class="bub"><span class="dots"><i></i><i></i><i></i></span></div>`;
+  $("list").appendChild(holder); scrollEnd(true);
+  setSub("در حال نوشتن…", true);
+  ctrl = new AbortController(); setStopUI(true);
+  const bub = holder.querySelector(".bub"); let last = 0, txt = "";
+  try {
+    txt = await askAI(buildMessages(conv), (full) => { txt = full; const now = performance.now(); if (now - last > 60) { bub.innerHTML = md(full); bub.classList.add("cursor"); last = now; scrollEnd(); } }, ctrl.signal);
+  } catch (e) {
+    if (ctrl.signal.aborted) { if (!txt) txt = "⏹ متوقف شد."; }
+    else txt = txt || "😕 الان سرور خیلی شلوغه یا اینترنت قطعه. چند ثانیه دیگه دوباره امتحان کن (اگه ایرانی، VPN رو هم چک کن).";
+  }
+  conv.msgs.push({ role: "assistant", content: txt }); save();
+  busy = false; ctrl = null; setStopUI(false); render(); setSub(charOf(conv.char).sub);
+  if (callOn) speak(txt, () => callListen());
+  else if (st.autoRead) speak(txt);
+}
+async function genImage(conv, text) {
+  setSub("در حال ساخت تصویر…", true);
+  const tmp = { role: "assistant", content: text, img: "" };
+  const holder = document.createElement("div"); holder.className = "row ai";
+  holder.innerHTML = `<div class="av">${charOf(conv.char).emoji}</div><div class="bub"><div class="imgload">🎨 در حال طراحی ایده…</div></div>`;
+  $("list").appendChild(holder); scrollEnd(true);
+  const prompt = await makeImagePrompt(text);
+  const [w, h] = (st.imgRatio || "1024x1024").split("x");
+  tmp.img = `https://image.pollinations.ai/prompt/${encodeURIComponent(prompt)}?width=${w}&height=${h}&nologo=true&enhance=true&model=${st.imgModel || "flux"}&seed=${Math.floor(Math.random() * 1e9)}`;
+  tmp.prompt = prompt;
+  conv.msgs.push(tmp); save(); busy = false; updSend(); render(); setSub(charOf(conv.char).sub);
+}
+function setStopUI(on) {
+  const b = $("sendBtn");
+  b.innerHTML = on ? `<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>` : `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.4 20.4 21 12 3.4 3.6 3.4 10l12.6 2-12.6 2z" transform="scale(-1,1) translate(-24,0)"/></svg>`;
+  b.disabled = !on && !$("inp").value.trim();
+}
+function updSend() { if (!ctrl) $("sendBtn").disabled = busy || !$("inp").value.trim(); }
+function autosize() { const t = $("inp"); t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight, 160) + "px"; }
+
+// ---------- صدا ----------
+let voices = [];
+function loadVoices() {
+  voices = speechSynthesis.getVoices();
+  const fa = voices.filter(v => /^fa|fa-IR|Persian|Farsi/i.test(v.lang + v.name));
+  const list = fa.length ? fa : voices;
+  $("voiceSel").innerHTML = (fa.length ? "" : `<option value="">(صدای فارسی روی این دستگاه نیست، پیش‌فرض)</option>`) + list.map(v => `<option value="${esc(v.name)}" ${v.name === st.voice ? "selected" : ""}>${esc(v.name)} · ${v.lang}</option>`).join("");
+}
+if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function clean(t) { return String(t).replace(/```[\s\S]*?```/g, " کد ").replace(/[*#`>_~\[\]()]/g, "").replace(/https?:\S+/g, "").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ""); }
+let audioEl = null;
+function stopSpeak() { try { speechSynthesis.cancel(); } catch {} if (audioEl) { audioEl.pause(); audioEl = null; } }
+async function speakNatural(text, onEnd) {
+  const c = charOf(cur()?.char || st.char);
+  const t = clean(text).slice(0, 3500);
+  if (callOn) { $("call").classList.add("speaking"); $("call").classList.remove("listening"); $("callState").textContent = "در حال صحبت…"; }
+  const done = () => { if (callOn) $("call").classList.remove("speaking"); onEnd && onEnd(); };
+  try {
+    const r = await fetch("https://gen.pollinations.ai/v1/audio/speech", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + st.key }, body: JSON.stringify({ model: "tts-1", input: t, voice: c.voice || "nova", response_format: "mp3" }) });
+    if (!r.ok) throw new Error(r.status);
+    const url = URL.createObjectURL(await r.blob());
+    stopSpeak(); audioEl = new Audio(url); audioEl.playbackRate = st.rate || 1;
+    audioEl.onended = () => { audioEl = null; done(); }; audioEl.onerror = () => { audioEl = null; done(); };
+    await audioEl.play();
+  } catch (e) { toast("صدای طبیعی در دسترس نبود؛ صدای مرورگر پخش می‌شه"); speakBrowser(text, onEnd); }
+}
+function speak(text, onEnd) { if (st.key) return speakNatural(text, onEnd); return speakBrowser(text, onEnd); }
+function speakBrowser(text, onEnd) {
+  if (!("speechSynthesis" in window)) { onEnd && onEnd(); return; }
+  speechSynthesis.cancel();
+  const c = charOf(cur()?.char);
+  const parts = clean(text).match(/[^.!?؟\n]+[.!?؟\n]*/g) || [clean(text)];
+  let v = voices.find(x => x.name === st.voice) || voices.find(x => /^fa/i.test(x.lang));
+  let i = 0; if (callOn) { $("call").classList.add("speaking"); $("call").classList.remove("listening"); $("callState").textContent = "در حال صحبت…"; }
+  const next = () => {
+    if (i >= parts.length || (callOn === false && onEnd && speak.cancelled)) { if (callOn) $("call").classList.remove("speaking"); onEnd && onEnd(); return; }
+    const u = new SpeechSynthesisUtterance(parts[i++].trim()); u.lang = "fa-IR"; if (v) u.voice = v;
+    u.rate = (st.rate || 1) * c.rate; u.pitch = c.pitch;
+    u.onend = next; u.onerror = next; speechSynthesis.speak(u);
+  };
+  speak.cancelled = false; next();
+}
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, recOn = false;
+function listen(onText, onEnd) {
+  if (!SR) { toast("تشخیص صدا روی این مرورگر پشتیبانی نمی‌شه؛ از Chrome استفاده کن"); onEnd && onEnd(false); return; }
+  try { rec && rec.abort(); } catch {}
+  rec = new SR(); rec.lang = "fa-IR"; rec.interimResults = true; rec.continuous = false;
+  let final = "";
+  rec.onresult = (e) => { let s = ""; for (const r of e.results) s += r[0].transcript; final = s; onText(s, e.results[e.results.length - 1].isFinal); };
+  rec.onerror = (e) => { if (e.error === "not-allowed") toast("اجازه میکروفون رو بده"); else if (e.error === "network") toast("تشخیص صدا به اینترنت آزاد (VPN) نیاز داره"); };
+  rec.onend = () => { recOn = false; $("micBtn").classList.remove("rec"); onEnd && onEnd(final); };
+  rec.start(); recOn = true;
+}
+$("micBtn").onclick = () => {
+  if (recOn) { rec.stop(); return; }
+  $("micBtn").classList.add("rec");
+  listen((t) => { $("inp").value = t; autosize(); updSend(); }, (final) => { if (final && final.trim()) send(final); });
+};
+// تماس
+let callOn = false, callMuted = false;
+function startCall() {
+  callOn = true; callMuted = false; const c = charOf(cur()?.char || st.char);
+  if (!cur()) newConv();
+  $("callName").textContent = c.id === "simorgh" ? "سیمرغ AI" : c.name; $("callFace").textContent = c.emoji; $("callCap").textContent = "";
+  $("call").classList.add("on"); $("callMute").classList.remove("off");
+  speak(c.hello, () => callListen());
+  $("callCap").textContent = c.hello;
+}
+function callListen() {
+  if (!callOn || callMuted) return;
+  $("call").classList.add("listening"); $("call").classList.remove("speaking"); $("callState").textContent = "گوش می‌دم… حرف بزن";
+  listen((t) => { $("callCap").textContent = "🗣️ " + t; }, (final) => {
+    $("call").classList.remove("listening");
+    if (!callOn) return;
+    if (final && final.trim()) { $("callState").textContent = "در حال فکر کردن…"; callSend(final); }
+    else setTimeout(callListen, 400);
+  });
+}
+async function callSend(text) {
+  const conv = cur(); conv.msgs.push({ role: "user", content: text }); if (!conv.title) conv.title = "📞 " + text.slice(0, 36); save();
+  let txt = "";
+  try { txt = await askAI(buildMessages(conv), (f) => { $("callCap").textContent = clean(f); }); }
+  catch { txt = "ببخشید، ارتباط قطع شد. دوباره بگو."; }
+  conv.msgs.push({ role: "assistant", content: txt }); save();
+  $("callCap").textContent = clean(txt);
+  if (callOn) speak(txt, () => callListen());
+}
+function endCall() { callOn = false; try { rec && rec.abort(); } catch {} stopSpeak(); $("call").classList.remove("on", "speaking", "listening"); render(); }
+$("callBtn").onclick = startCall; $("callEnd").onclick = endCall;
+$("callMute").onclick = () => { callMuted = !callMuted; $("callMute").classList.toggle("off", callMuted); $("callState").textContent = callMuted ? "میکروفون خاموش" : ""; if (callMuted) { try { rec && rec.abort(); } catch {} } else callListen(); };
+$("callSkip").onclick = () => { stopSpeak(); $("call").classList.remove("speaking"); callListen(); };
+
+// ---------- رویدادها ----------
+$("inp").addEventListener("input", () => { autosize(); updSend(); });
+$("inp").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !matchMedia("(pointer:coarse)").matches) { e.preventDefault(); send($("inp").value); } });
+$("sendBtn").onclick = () => { if (ctrl) { ctrl.abort(); return; } send($("inp").value); };
+$("newBtn").onclick = () => { newConv(); render(); closeSide(); $("inp").focus(); };
+$("chars").onclick = (e) => { const b = e.target.closest("[data-c]"); if (!b) return; st.char = b.dataset.c; newConv(st.char); render(); closeSide(); };
+$("convs").onclick = (e) => {
+  const d = e.target.closest("[data-del]"); if (d) { e.stopPropagation(); st.convs = st.convs.filter(c => c.id !== d.dataset.del); if (st.cur === d.dataset.del) st.cur = st.convs[0]?.id || null; save(); render(); return; }
+  const b = e.target.closest("[data-v]"); if (b) { st.cur = b.dataset.v; save(); render(); closeSide(); }
+};
+$("list").onclick = (e) => {
+  const s = e.target.closest("[data-q]"); if (s) { const q = s.dataset.q; if (q.startsWith("/عکس")) { send(q); } else send(q); return; }
+  const a = e.target.closest("[data-act]"); if (!a) return;
+  const i = +a.closest("[data-i]").dataset.i, conv = cur(), m = conv.msgs[i];
+  if (a.dataset.act === "copy") { navigator.clipboard?.writeText(m.content); toast("کپی شد ✓"); }
+  if (a.dataset.act === "speak") { if (speechSynthesis.speaking || audioEl) stopSpeak(); else speak(m.content); }
+  if (a.dataset.act === "dl") { const img = a.closest(".row").querySelector("img.gen"); fetch(img.src).then(r => r.blob()).then(b => { const u = URL.createObjectURL(b); const l = document.createElement("a"); l.href = u; l.download = "simorgh-ai.jpg"; l.click(); }).catch(() => window.open(img.src, "_blank")); }
+  if (a.dataset.act === "regen" && !busy) {
+    if (m.img) { m.img = m.img.replace(/seed=\d+/, "seed=" + Math.floor(Math.random() * 1e9)); save(); render(); return; }
+    conv.msgs.splice(i, 1); const lastUser = conv.msgs.pop(); save(); if (lastUser) send(lastUser.content);
+  }
+};
+$("modes").onclick = (e) => { const b = e.target.closest("[data-m]"); if (!b) return; mode = b.dataset.m; document.querySelectorAll(".mode").forEach(x => x.classList.toggle("on", x === b)); $("inp").placeholder = mode === "image" ? "توصیف عکسی که می‌خوای… (فارسی هم بنویسی اوکیه)" : mode === "translate" ? "متن برای ترجمه…" : "هر چی می‌خوای بپرس…"; $("inp").focus(); };
+const closeSide = () => { $("side").classList.remove("open"); $("scrim").classList.remove("on"); };
+$("menuBtn").onclick = () => { $("side").classList.add("open"); $("scrim").classList.add("on"); };
+$("scrim").onclick = closeSide;
+$("setBtn").onclick = () => { $("rate").value = st.rate || 1; $("rateV").textContent = (st.rate || 1) + "x"; $("autoRead").checked = !!st.autoRead; $("imgModel").value = st.imgModel || "flux"; $("apiKey").value = st.key || ""; $("imgRatio").value = st.imgRatio || "1024x1024"; loadVoices(); $("setModal").classList.add("on"); };
+$("rate").oninput = () => $("rateV").textContent = $("rate").value + "x";
+$("setClose").onclick = () => { st.rate = +$("rate").value; st.voice = $("voiceSel").value; st.autoRead = $("autoRead").checked; st.imgModel = $("imgModel").value; st.imgRatio = $("imgRatio").value; st.key = $("apiKey").value.trim(); save(); $("setModal").classList.remove("on"); toast("ذخیره شد ✓"); };
+$("setModal").onclick = (e) => { if (e.target.id === "setModal") $("setModal").classList.remove("on"); };
+$("clearAll").onclick = () => { if (confirm("همه گفتگوها پاک شوند؟")) { st.convs = []; st.cur = null; save(); $("setModal").classList.remove("on"); render(); } };
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { $("setModal").classList.remove("on"); if (callOn) endCall(); } });
+$("shareBtn").onclick = async () => {
+  const conv = cur(); if (!conv || !conv.msgs.length) return toast("گفتگویی برای خروجی نیست");
+  const c = charOf(conv.char); const txt = "سیمرغ AI — " + c.name + "\n\n" + conv.msgs.map(m => (m.role === "user" ? "👤 من: " : c.emoji + " " + c.name + ": ") + (m.img ? "[تصویر] " + m.content + "\n" + m.img : m.content)).join("\n\n");
+  if (navigator.share) { try { await navigator.share({ title: "گفتگو با سیمرغ AI", text: txt }); return; } catch {} }
+  const b = new Blob([txt], { type: "text/plain;charset=utf-8" }); const l = document.createElement("a"); l.href = URL.createObjectURL(b); l.download = "simorgh-chat.txt"; l.click(); toast("فایل گفتگو دانلود شد");
+};
+render();
+</script>
+</body>
+</html>
