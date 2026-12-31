@@ -27,7 +27,8 @@ aside{width:300px;background:var(--panel);border-left:1px solid var(--line);disp
 .ch span{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:21px;background:var(--panel2);border:2px solid transparent;transition:.2s}
 .ch.on{color:var(--text)}.ch.on span{border-color:var(--cc);box-shadow:0 0 0 4px color-mix(in srgb,var(--cc) 20%,transparent)}
 .ch:hover span{transform:translateY(-2px)}
-.pro{margin:2px 12px 8px;padding:12px;border-radius:14px;background:linear-gradient(135deg,rgba(245,158,11,.14),rgba(139,92,246,.14));border:1px solid rgba(245,158,11,.3)}.pro .pt{font-weight:900;font-size:13px}.pro .pd{font-size:11px;color:#c3c8d8;margin:4px 0 8px;line-height:1.8}.pro.on{border-color:#22c55e;background:rgba(34,197,94,.1)}
+.pro{margin:2px 12px 8px;padding:12px;border-radius:14px;background:linear-gradient(135deg,rgba(245,158,11,.14),rgba(139,92,246,.14));border:1px solid rgba(245,158,11,.3)}.pro .pt{font-weight:900;font-size:13px}.pro .pd{font-size:11px;color:#c3c8d8;margin:4px 0 8px;line-height:1.8}.pro.pulse{animation:pp 1s ease-in-out 4}@keyframes pp{50%{box-shadow:0 0 0 6px rgba(245,158,11,.45);transform:scale(1.02)}}
+.pro.on{border-color:#22c55e;background:rgba(34,197,94,.1)}
 .convs{flex:1;overflow-y:auto;padding:4px 8px}
 .cv{display:flex;align-items:center;gap:8px;width:100%;padding:9px 10px;border-radius:11px;text-align:right;font-size:13px;color:#cfd4e3}
 .cv:hover{background:var(--panel2)}.cv.on{background:var(--panel2);color:#fff}
@@ -357,7 +358,7 @@ async function askAI(messages, onDelta, signal) {
     try {
       res = await fetch(st.key ? "https://gen.pollinations.ai/v1/chat/completions" : ENDPOINT, { method: "POST", headers: st.key ? { "Content-Type": "application/json", Authorization: "Bearer " + st.key } : { "Content-Type": "application/json" }, body: JSON.stringify({ model: st.key ? (askAI.model || "openai/gpt-6.3-astra") : "openai", messages, stream: true, private: true, temperature: 0.6 }), signal });
     } catch (e) { if (signal?.aborted) throw e; await sleep(delay); delay *= 1.6; continue; }
-    if (res.status === 429 || res.status >= 500) { setSub(`سرور شلوغه، تلاش دوباره (${attempt + 1})…`); await sleep(delay); delay *= 1.6; continue; }
+    if (res.status === 429 || res.status >= 500) { setSub(`سرور شلوغه، تلاش دوباره (${attempt + 1})…`); if (attempt === 1) askPro("سرور رایگان شلوغه؛ با حالت حرفه‌ای بدون صف جواب می‌گیری"); await sleep(delay); delay *= 1.6; continue; }
     if (!res.ok) { if (st.key && askAI.model !== "openai") { askAI.model = res.status === 401 ? null : "openai"; if (res.status === 401) { st.key = ""; save(); toast("اتصال حالت حرفه‌ای منقضی شد؛ دوباره وصل شو"); } continue; } throw new Error("HTTP " + res.status); }
     const reader = res.body.getReader(), dec = new TextDecoder(); let buf = "", full = "";
     while (true) {
@@ -472,7 +473,7 @@ function speakBrowser(text, onEnd) {
     if (callOn) { $("call").classList.add("speaking"); $("callState").textContent = "صدای فارسی روی این گوشی نیست؛ متن را بخوان"; }
     const ms = Math.min(9000, 1200 + clean(text).length * 45);
     setTimeout(() => { if (callOn) $("call").classList.remove("speaking"); onEnd && onEnd(); }, onEnd ? ms : 0);
-    if (!onEnd && !speakBrowser.warned) { speakBrowser.warned = 1; toast("برای صدای طبیعی، کلید Pollinations را در تنظیمات وارد کن"); }
+    if (!onEnd) askPro("برای شنیدن صدای کاراکترها «اتصال حالت حرفه‌ای» را بزن");
     return;
   }
   speechSynthesis.cancel();
@@ -508,6 +509,7 @@ $("micBtn").onclick = () => {
 // تماس
 let callOn = false, callMuted = false;
 function startCall() {
+  if (!st.key && !voices.some(x => /^fa/i.test(x.lang))) { askPro("برای تماس صوتی با صدای واقعی کاراکترها، اول «اتصال حالت حرفه‌ای» را بزن"); return; }
   callOn = true; callMuted = false; const c = charOf(cur()?.char || st.char);
   if (!cur()) newConv();
   $("callName").textContent = c.id === "simorgh" ? "سیمرغ AI" : c.name; $("callFace").innerHTML = AVI(c); $("callCap").textContent = "";
@@ -562,6 +564,12 @@ $("list").onclick = (e) => {
   }
 };
 $("modes").onclick = (e) => { const b = e.target.closest("[data-m]"); if (!b) return; mode = b.dataset.m; document.querySelectorAll(".mode").forEach(x => x.classList.toggle("on", x === b)); $("inp").placeholder = mode === "image" ? "توصیف عکسی که می‌خوای… (فارسی هم بنویسی اوکیه)" : mode === "translate" ? "متن برای ترجمه…" : "هر چی می‌خوای بپرس…"; $("inp").focus(); };
+function askPro(msg) {
+  if (st.key) return;
+  toast(msg || "برای سرعت، پایداری و صدای واقعی، «اتصال حالت حرفه‌ای» را بزن");
+  if (matchMedia("(max-width:820px)").matches) { $("side").classList.add("open"); $("scrim").classList.add("on"); }
+  const p = $("proBox"); p.classList.remove("pulse"); void p.offsetWidth; p.classList.add("pulse"); p.scrollIntoView({ block: "nearest" });
+}
 const closeSide = () => { $("side").classList.remove("open"); $("scrim").classList.remove("on"); };
 $("menuBtn").onclick = () => { $("side").classList.add("open"); $("scrim").classList.add("on"); };
 $("scrim").onclick = closeSide;
